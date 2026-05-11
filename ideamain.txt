@@ -1,0 +1,96 @@
+================================================================================
+TOX: THE HYBRID P2P CONVERGENCE ENGINE
+TECHNICAL MASTER BLUEPRINT // VERSION 20.5 (DEEP-CORE ARCHIVE)
+CREATED BY: ANTIGRAVITY AI // PROJECT LEAD: KUMS
+================================================================================
+
+1. PROJECT MISSION: THE DEATH OF CENTRALIZED FRAGILITY
+-----------------------------------------------------
+TOX is a Distributed BitTorrent Ecosystem engineered to decentralize data 
+distribution. By bridging the gap between Universal Personal Storage and the 
+Global BitTorrent Swarm, TOX eliminates the "Single Point of Failure" that 
+plagues legacy cloud storage providers (Google Drive, MEGA, Dropbox).
+
+2. THE STRATEGIC VELOCITY PHILOSOPHY (CONCEPTUAL CORE)
+-------------------------------------------------------
+Most P2P clients (uTorrent, BitTorrent) suffer from "Network Jitter" caused by 
+hundreds of low-quality, simultaneous connections. TOX solves this via:
+
+• STRATEGIC SCARCITY: 
+  By limiting users to 7 active downloads, the system allocates the maximum 
+  possible "Node Bandwidth" and "Peer-Slots" to each synchronization task. 
+
+• VELOCITY COOLDOWN (THE DUAL-LOCK):
+  - After 100% completion, a file is "Locked" for 6 hours.
+  - If 2 files are cooling down, the app triggers a "Global Network Rest."
+  - This ensures users only download high-value data, dramatically reducing 
+    swarm noise and increasing overall network efficiency.
+
+3. THE TRIPLE-LAYER ARCHITECTURE (SYSTEM HIERARCHY)
+----------------------------------------------------
+TOX operates on a proprietary three-layer stack that ensures 100% availability:
+
+• LAYER 01: THE ORCHESTRATION PLANE (Redux & Firebase)
+  - Manages cooldown timers, auth roles (Student/Premium), and daily limits.
+  - Controls the "User State" and enforces the 2GB/day ingest constraint.
+  - Metadata signaling mailbox resides here (Cloud Signaling).
+
+• LAYER 02: THE HYBRID DISCOVERY ENGINE (Node.js & WebTorrent v2)
+  - The "Brain" of the P2P system. 
+  - Resolves Magnet Links via DHT (Distributed Hash Table).
+  - Maintains a 120s high-resiliency handshake window for tracker resolution.
+
+• LAYER 03: THE CONTENT DELIVERY BRIDGE (Direct Local Storage)
+  - Connects the browser (Vercel) to your physical computer (D:\tox_allstorage).
+  - Provides a "Direct Link Gateway" for external players like VLC or Chrome.
+
+4. DETAILED TECH STACK (FULL INVENTORY)
+----------------------------------------
+| CATEGORY       | TECHNOLOGY                | ROLE                             |
+|----------------|---------------------------|----------------------------------|
+| UI/UX          | React.js 18 + Tailwind    | Modern Terminal-Style Interface  |
+| Motion         | GSAP (GreenSock)          | Cinematic Transitions & Pulses   |
+| State Engine   | Redux Toolkit + Persist   | Managing Dual-Lock Lockouts      |
+| P2P (Global)   | WebTorrent v2 (ESM)       | BitTorrent DHT & Tracker Engine  |
+| P2P (Private)  | Simple-Peer (WebRTC)      | Mesh DataChannel Propagation     |
+| Signaling      | Firebase Cloud REST       | Secure Metadata Mailbox          |
+| Backend Bridge | Node.js + Express         | Direct Gateway & Disk Orator     |
+| Storage        | FS-Extra + D:\ Persistence| Physical Binary Storage          |
+| Payment        | Razorpay (Test Gateway)   | Premium Upgrade Path             |
+
+5. THE RETRIEVAL LIFECYCLE (THE "TOX HANDSHAKE")
+-------------------------------------------------
+1. INPUT: User pastes a magnet link or TOX address.
+2. CHECK: Redux verifies 2GB Daily Limit and the Dual-Lock Cooldown status.
+3. INGEST: User selects a "Vault Handle" (File Picker) to save the data.
+4. BRIDGE: Browser sends a POST `/discover` to the local Node.js bridge.
+5. SWARM: Node joins the global BitTorrent swarm for a 120s lookup.
+6. SYNC: Bytes flow from the fastest source (Mesh Peer or Global Seeder).
+7. FLUSH: Once 100% complete, data is moved to D:\tox_allstorage.
+8. LOCKOUT: The 6-hour per-file cooldown timer begins.
+
+6. SECURITY & GOVERNANCE PROTOCOLS
+----------------------------------
+• MESH PRIVACY: Files marked as "Private" are invisible to other mesh nodes.
+• STUDENT ANONYMITY: Aadhaar/ID data is hashed or masked—no central storage.
+• ZERO-TRUST: Every handshake requires a 1-hour TTL metadata token.
+• PHYSICAL ISOLATION: The Node bridge only has access to the D:\ folder.
+
+7. ROADMAP: PHASE 1 TO PHASE 20
+-------------------------------
+• PHASE 1-10:   Establishing WebRTC Mesh Signaling (Mailbox Logic).
+• PHASE 11-13:  Developing the Node.js Bridge for Physical Disk Access.
+• PHASE 14-16:  Integrating WebTorrent for Global Swarm Resolution.
+• PHASE 17-19:  Unlocking the "Universal Gateway" & Cooldown Constraints.
+• PHASE 20:     Finalizing the Unified v20.5 Master Tech Blueprint.
+
+8. THE "PRECISION DOWNLOAD" LOGIC (PHASE 20.5)
+-----------------------------------------------
+TOX is designed for "Heavy Payloads." It handles:
+- Unlimited File Sizes (bypassing browser 2GB RAM limits).
+- Sequential Chunk Synchronization (Rarest-First Algorithm).
+- Resilient Resume (IndexedDB tracking for every individual block).
+
+================================================================================
+END OF MASTER BLUEPRINT // TOX v20.5 // MISSION ACCOMPLISHED
+================================================================================

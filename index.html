@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://checkout.razorpay.com; connect-src 'self' http://localhost:4000 https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com wss://*.openwebtorrent.com wss://*.btorrent.xyz wss://*.fastcast.nz stun:* ws://localhost:* wss://localhost:* http://localhost:5173 https://lumberjack-ext.razorpay.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; frame-src 'self' https://api.razorpay.com;">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <title>TOX | Secure Terminal Access</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary": "#ff7165",
+              "surface-variant": "#262626",
+              "surface-container-lowest": "#000000",
+              "surface-container-highest": "#1c1c1c",
+              "tertiary-container": "#4a0f0a",
+              "outline": "#4a4a4a",
+              "surface-container": "#141414",
+              "primary-container": "#004728",
+              "surface": "#0a0a0a",
+              "primary": "#00fc9a",
+              "secondary": "#6bff8f",
+              "on-surface": "#ffffff",
+              "on-primary-container": "#a1ffc2",
+              "outline-variant": "#262626",
+              "on-primary": "#00381f",
+              "surface-container-high": "#1a1a1a",
+              "secondary-container": "#005221",
+              "on-secondary-container": "#8affaa",
+              "on-tertiary-container": "#ffb4ac",
+              "on-surface-variant": "#a3a3a3",
+              "error": "#ffb4ab",
+              "on-error": "#690005",
+              "error-container": "#93000a",
+              "on-error-container": "#ffdad6"
+            },
+            fontFamily: {
+              "headline": "Space Grotesk, sans-serif",
+              "body": "Space Grotesk, sans-serif",
+              "label": "Manrope, sans-serif"
+            }
+          }
+        }
+      }
+    </script>
+    
+    <style>
+      body {
+         background-color: #000000;
+         color: #ffffff;
+      }
+    </style>
+    <!-- RAZORPAY SDK -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <!-- 🛠️ EMERGENCY_DIAGNOSTIC_UPLINK (Failsafe for Black Screen) -->
+    <script>
+      (function() {
+        // 1. JS_GLOBALS_POLYFILL
+        window.global = window;
+        window.process = { env: { NODE_ENV: 'development' } };
+        
+        // 2. ERROR_CAPTURE_WAKEUP (Visual Debugger)
+        window.onerror = function(msg, url, line, col, error) {
+          const banner = document.createElement('div');
+          banner.style = "position:fixed;top:0;left:0;width:100%;background:#f00;color:#fff;padding:20px;z-index:999999;font-family:monospace;font-size:12px;border-bottom:5px solid #000;";
+          banner.innerHTML = "<b>[SYSTEM_CRASH] HANDSHAKE_FAILED:</b> " + msg + " ("+line+":"+col+")<br/><small>Check Console for full trace.</small>";
+          document.body.appendChild(banner);
+          return false;
+        };
+
+        window.onunhandledrejection = function(event) {
+          console.error("UNHANDLED_SYNC_FAILURE:", event.reason);
+        };
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

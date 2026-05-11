@@ -1,0 +1,88 @@
+# TOX PROJECT: COMPREHENSIVE ACADEMIC PROJECT REPORT MATERIAL
+**INSTRUCTION FOR CLAUDE/LLM:** Expand this document into a 41-page academic project report. Use standard academic formatting and simple, clear English so that anyone can understand it. The primary focus of the report must be the **Torrent System** as the core feature, followed by the **File Storage System** as the secondary feature.
+
+---
+
+## EXECUTIVE SUMMARY
+**TOX** is a hybrid computer application designed to fix the problems of traditional cloud storage and downloading apps. Traditional apps put all the heavy work on their own servers, making them slow and expensive. TOX fixes this by splitting the work into two parts: a central server that manages user accounts and security, and the user's own computer which handles the heavy downloading and sharing.
+
+A critical rule of TOX is separating its two main features: **The Torrent System** and **The File Storage System**. This report explains how these two systems work together but remain completely separate to keep the application fast and secure.
+
+---
+
+## CHAPTER 1 - CORE IDEA: SEPARATING THE WORK
+Traditional apps have one server doing everything: checking passwords, storing files, and sending files to users. This makes the servers overloaded and slow. TOX was built on a simple idea: **Let the server handle permissions, but let the user's computer handle the downloading.**
+
+To do this, the system is split into two parts:
+1. **The Cloud Server:** A lightweight Node.js server and Firebase database. It acts as the manager. It checks passwords, counts data usage, and makes sure users follow the rules. It does *not* handle the actual torrent files.
+2. **The Desktop App:** A computer program built using Electron, React, and WebTorrent. It does all the hard work: connecting to other users, downloading large files, and saving them directly to the user's hard drive.
+
+The platform has two separate systems that do not mix:
+*   **Primary Feature: Torrent System** - Fast, public file sharing between users.
+*   **Secondary Feature: File Storage System** - Private, encrypted storage on the cloud server.
+
+---
+
+## CHAPTER 2 - THE PRIMARY FEATURE: THE TORRENT SYSTEM
+### 2.1 PURPOSE & FEATURES
+The Torrent System is the main feature of TOX. It allows users to connect to global peer-to-peer (P2P) networks to download massive files directly to their computers. Because the files are sent directly between users, they never pass through the TOX cloud server. This keeps the server fast and free of heavy traffic.
+
+### 2.2 HOW IT WORKS
+*   **WebTorrent Core:** Running inside the desktop app, this handles reading magnet links, finding other users, and downloading the files piece by piece.
+*   **App Communication:** The user interface (what the user sees) talks to the hidden downloader program to send commands (like start, pause, stop) and receive live updates (like download speed and progress percentages).
+*   **Direct Disk Saving:** The app saves the downloaded files directly to a folder on the user's computer (like `E:\Downloads`), bypassing the normal limits that web browsers have.
+
+### 2.3 DOWNLOAD LIMITS
+Because torrents use the user's own internet and hard drive, limiting the *size* of the files they download doesn't make sense. Instead, the Torrent System is limited by **how many files they can download at once**.
+*   **The Rule:** Users are strictly limited to downloading **7 files at the same time** and can only finish **2 big downloads** every 6 hours.
+*   **Enforcement:** Before a new download starts, the app asks the server if the user is allowed. If the user has reached their limit, the server says "NO", and the download is blocked.
+
+---
+
+## CHAPTER 3 - THE SECONDARY FEATURE: THE FILE STORAGE SYSTEM
+### 3.1 PURPOSE & FEATURES
+The File Storage System is designed for securely keeping private files. This acts like traditional "Cloud Storage". When a user uploads a file here, it physically goes to the central TOX server.
+
+### 3.2 HOW IT WORKS
+*   **Uploading:** Files are sent over the internet to the central Node.js server.
+*   **Secure File Encryption:** Before the files are saved on the server's hard drive, they are locked with a strong password (AES-256 encryption). The server stores the locked file, but the user's computer keeps the key to unlock it (hidden in the web link). This means even if someone hacks the server, they cannot read the files.
+*   **Link Sharing:** To share a file, the user gives someone a special link. Without this exact link, the file on the server is useless and unreadable.
+
+### 3.3 STORAGE LIMITS
+Because the File Storage System uses the central server's hard drive space, it is limited by **Data Size**. 
+*   **The Rule:** Users are given a strict limit of **2.00 GB of storage per day**. (This can be upgraded to 5.00 GB for verified college students).
+*   **Enforcement:** Before a file uploads, the app checks the size. If the file is too big, the server instantly rejects it and stops the upload.
+
+---
+
+## CHAPTER 4 - THE MANAGER: THE SERVER DATABASE
+The smartest part of the TOX design is how the central server manages both systems without mixing their numbers. The backend server keeps one single record for each user, but updates it differently depending on what the user is doing.
+
+### 4.1 HOW THE SERVER COUNTS DATA
+When a user finishes doing something, the app tells the server to update the records. The server checks what kind of action it was:
+*   **If it was File Storage:** The server adds the file size to the user's total data used. This takes away from their 2GB or 5GB daily limit.
+*   **If it was a Torrent:** The server ignores the file size completely. It only records the time the download finished. A massive 50GB torrent download affects their download limit, but leaves their 2GB storage limit completely full and untouched.
+This strict separation means that downloading huge torrents will never stop a user from being able to safely upload small, private files to their storage.
+
+---
+
+## CHAPTER 5 - HOW IT WAS BUILT
+### 5.1 BUILDING THE DESKTOP APP
+The project started by building the Electron desktop app. Normal web browsers have strict rules that block raw torrent traffic and direct hard drive saving. By combining React (for the look) and Electron (for the desktop access), TOX works like a normal computer program with full access.
+
+### 5.2 BUILDING THE CLOUD SERVER
+Firebase was added to handle user logins and live databases. The Node.js server was built to be the strict security guard, managing file uploads and checking user limits.
+
+### 5.3 LIVE UPDATES ON SCREEN
+The user interface was designed to show live, real-time updates. At first, the app asked the server for updates every 30 seconds, which was slow. It was improved to use a live connection (WebSocket), so the exact second a file finishes or deletes, the screen updates instantly.
+
+### 5.4 SEPARATING THE LOGIC
+The hardest part of building the app was keeping the Torrent System and File Storage System separate. The server logic was completely rewritten so it would not confuse the "Storage Limits" with the "Download Limits". 
+
+---
+
+## CHAPTER 6 - SECURITY AND PROTECTION
+By keeping the systems separated, TOX is very secure:
+1.  **Server Protection:** The strict 2GB/5GB limit on the File Storage stops bad users from filling up the server hard drives or crashing the server.
+2.  **Copyright Protection:** Because the torrent files run purely on the user's computer and never touch the TOX central server, the creators of TOX are protected from copyright laws. The central server only checks passwords, it never sees the torrent files.
+3.  **Hacker Protection:** If a hacker breaks into the TOX database, the stored files remain locked and unreadable because the files are encrypted and the server never stores the unlock keys.
